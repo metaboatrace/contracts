@@ -33,6 +33,9 @@ metaboatrace パイプラインの **Published Language（wire 契約）** を�
     - `BetDecisionV1` / `BetDecisionV2` を併存させず、互換も持たせない
   - 旧 schema の payload は新 `Literal` で parse 不能になる
     - validation 時点の tripwire
+- EventBridge イベント（`CrawlCompleted`）は例外で、`schema_version` を持たず `detail-type` で版を表す
+  - `CrawlCompleted` と `CrawlCompletedV2` は別の detail-type として**併存**し、consumer が両方を受けられるようにしてから producer を切り替える段階移行をとる
+  - 経緯と手順は `metaboatrace/contracts/crawl_completed.py` の docstring を参照
 - パッケージ SemVer は配布単位
   - consumer は **tag pin** して、意図的な bump のみ取り込む
   - 契約変更を暗黙に流入させない
