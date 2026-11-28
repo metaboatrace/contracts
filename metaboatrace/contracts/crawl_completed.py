@@ -18,6 +18,12 @@ clean cutover する。これにより EventBridge Rule レベルでも新旧を
 新イベントを routing 段階で取りこぼす (sink せず黙殺) のではなく、そもそも受け取らない。
 ``SOURCE`` / ``DETAIL_TYPE`` は ``Literal`` 型の定数にして、両側のルーティング定数が
 ドリフトしないよう型で固定する。
+
+版を上げるのは、このイベントが表す事実 (ある aspect のクロールが完了した) の wire を
+変えるときだけにする。特定の aspect だけが持つ情報は、この型にフィールドを足さず、
+その事実を表す別のイベント種別で運ぶ (例: 締切前のオッズ収集が保存した世代の id は
+``metaboatrace.contracts.decision_odds_collected``)。ここへ足すと、その情報を持たない
+aspect が ``null`` を運ぶことになり、「どの aspect なら値があるか」を型で表せない。
 """
 
 from __future__ import annotations

@@ -28,6 +28,7 @@ from __future__ import annotations
 from metaboatrace.contracts.bet_decision import SCHEMA_VERSION, Bet, BetDecision
 from metaboatrace.contracts.crawl_completed import CrawlCompletedDetail
 from metaboatrace.contracts.crawl_ledger import CrawlLedgerRecord, CrawlOutcome
+from metaboatrace.contracts.decision_odds_collected import DecisionOddsCollectedDetail
 from metaboatrace.contracts.ops_ledger import JobOutcome, OpsEntryKind, OpsLedgerRecord
 from metaboatrace.contracts.pipeline_kpi import (
     EXCLUDED_CATEGORIES,
@@ -61,6 +62,7 @@ __all__ = [
     "CrawlLedgerRecord",
     "CrawlOutcome",
     "DailyKpiSummary",
+    "DecisionOddsCollectedDetail",
     "JobOutcome",
     "OpsEntryKind",
     "OpsLedgerRecord",
