@@ -40,7 +40,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from metaboatrace.contracts.crawl_completed import SOURCE
 
@@ -65,10 +65,10 @@ class DecisionOddsCollectedDetail(BaseModel):
     race_number: int
     """レース番号。値域 1-12 の検証は consumer のドメインに残す。"""
 
-    odds_snapshot_id: str
+    odds_snapshot_id: str = Field(min_length=1)
     """crawlers がこの収集で保存したオッズの世代 (``odds_snapshots.id``)。必須で ``null`` を取らない。
 
-    型は ``str`` で、UUID としての書式は検証しない。世代の id は新規取得 (UUID v7) と
+    型は ``str`` で、空文字だけを拒否する (「存在する」ことの検証)。UUID としての書式は検証しない。世代の id は新規取得 (UUID v7) と
     既存行の移行 (内容から決まる固定値) で作り方が違い、その規則は crawlers が所有する。
     consumer はこの値を不透明な識別子として保存・照合するだけで、UUID として解釈しない。
     """

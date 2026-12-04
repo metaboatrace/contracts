@@ -77,6 +77,12 @@ def test_rejects_null_snapshot_id() -> None:
         DecisionOddsCollectedDetail.model_validate({**GOLDEN_DETAIL, "odds_snapshot_id": None})
 
 
+def test_rejects_empty_snapshot_id() -> None:
+    # 空文字は「存在しない」と同じ。値域 (UUID 書式) は検証しないが、存在だけは契約で保証する。
+    with pytest.raises(ValidationError):
+        DecisionOddsCollectedDetail.model_validate({**GOLDEN_DETAIL, "odds_snapshot_id": ""})
+
+
 @pytest.mark.parametrize("bad", [123, ["019a9b8e"], {"id": "019a9b8e"}])
 def test_rejects_non_string_snapshot_id(bad: object) -> None:
     with pytest.raises(ValidationError):
