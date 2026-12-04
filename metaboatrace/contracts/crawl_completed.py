@@ -1,8 +1,12 @@
 """CrawlCompleted イベント契約 (crawlers → ml, AWS EventBridge) の wire 型.
 
-crawlers (producer) が EventBridge カスタムバスへ ``PutEvents`` し、ml (consumer) の
-予想 Lambda が subscribe する Published Language。EventBridge の routing 属性
-(``source`` / ``detail-type``) と ``detail`` payload の wire 構造を固定する。
+crawlers (producer) が EventBridge カスタムバスへ ``PutEvents`` し、ml (consumer) が
+subscribe する Published Language。締切前のオッズ (trifecta-odds) の収集はこのイベントでなく
+``DecisionOddsCollected`` で運ばれ、予想を起動するのはそちら。このイベントが運ぶのは
+それ以外の 3 aspect (races / before-information / result) の完了。
+
+EventBridge の routing 属性 (``source`` / ``detail-type``) と ``detail`` payload の
+wire 構造を固定する。
 
 ``metaboatrace.contracts`` の責務どおり **wire 構造の妥当性 (well-formed) まで**を担い、
 ドメイン意味論は各 Bounded Context に残す:
