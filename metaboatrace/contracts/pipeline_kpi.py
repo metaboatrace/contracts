@@ -33,8 +33,9 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # 日次サマリ item の range key 値。レース item (range = race_id) と同一 partition に同居する
@@ -128,15 +129,13 @@ EXCLUDED_CATEGORIES: frozenset[RaceKpiCategory] = frozenset(
 """
 
 
-class RaceKpiRecord(BaseModel):
+class RaceKpiRecord(WireModel):
     """KPI 台帳 (kpi-ledger) のレース item 1 件の wire 表現.
 
     hash = ``held_on`` (S) / range = ``race_id`` (S)。hash が ``held_on`` なので当日一覧は
     素の query で引け、GSI は持たない。同一 partition には日次サマリ item
     (range = ``SUMMARY_SORT_KEY``) が同居する。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     held_on: str
     """開催日 ``YYYY-MM-DD`` (JST 暦日)。partition key。暦日妥当性はドメインに残す。"""
@@ -161,15 +160,13 @@ class RaceKpiRecord(BaseModel):
     """突合バッチが分類を確定した時刻 (aware, wire は UTC)。"""
 
 
-class DailyKpiSummary(BaseModel):
+class DailyKpiSummary(WireModel):
     """KPI 台帳 (kpi-ledger) の日次サマリ item 1 件の wire 表現.
 
     hash = ``held_on`` / range = ``SUMMARY_SORT_KEY``。レース item と同一 partition に同居し、
     dashboard は当日 1 件の GetItem でサマリだけを読める。``counts`` と ``yield_rate`` /
     ``unknown_rate`` の整合、および ``counts`` が enum を網羅することは producer のドメイン。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     held_on: str
     """開催日 ``YYYY-MM-DD`` (JST 暦日)。partition key。"""

@@ -32,8 +32,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
-
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # 試行ログを当日分まとめて引くための GSI 名 (partition key = held_on)。主キーが
@@ -92,7 +91,7 @@ class VotingAttemptOutcome(StrEnum):
     """``unknown`` を照合した結果、投票されていなかった。"""
 
 
-class VotingAttemptRecord(BaseModel):
+class VotingAttemptRecord(WireModel):
     """投票試行ログ (voting-attempt-log) の DynamoDB item 1 件の wire 表現.
 
     hash = ``race_id`` (S) / range = ``run_id`` (S) の **append-only** な台帳 (同じ実行を
@@ -101,8 +100,6 @@ class VotingAttemptRecord(BaseModel):
     既存 voting-ledger (``VotingLedgerRecord``) とは別テーブル・別責務: あちらは冪等性制御の
     集約、こちらは「投票タスクの全実行の結末」を無条件に記録する観測データ。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     race_id: str
     """レースID (12桁)。partition key。妥当性検証は各 BC のドメインに残す。"""

@@ -25,8 +25,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
-
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # クロール台帳を当日分まとめて引くための GSI 名 (partition key = held_on)。主キーが
@@ -60,14 +59,12 @@ class CrawlOutcome(StrEnum):
     """場単位の中止に伴い当該レースのスケジュールを削除した (クロール自体を放棄)。"""
 
 
-class CrawlLedgerRecord(BaseModel):
+class CrawlLedgerRecord(WireModel):
     """クロール台帳 (crawl-ledger) の DynamoDB item 1 件の wire 表現.
 
     hash = ``race_id`` (S) / range = ``aspect`` (S) で 1 レース × 1 aspect = 1 item を upsert
     (再実行で最新の結末に上書き)。GSI ``held_on-index`` (``HELD_ON_INDEX``) で当日一覧を引く。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     race_id: str
     """レースID (12桁)。partition key。妥当性検証は各 BC のドメインに残す。"""

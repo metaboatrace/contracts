@@ -29,8 +29,9 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # 投票台帳を当日分まとめて引くための GSI 名 (partition key = held_on)。consumer は
@@ -60,10 +61,8 @@ class VoteStatus(StrEnum):
     """通ったか不明 (人間の確認が必要)。安全側に倒し自動リトライしない。"""
 
 
-class Confirmation(BaseModel):
+class Confirmation(WireModel):
     """テレボートが投票確定時に返す受付の証跡 (1件) の wire 表現."""
-
-    model_config = ConfigDict(extra="forbid")
 
     acceptance_number: str
     """投票が受け付けられたことを示す受付番号。監査の証拠として不可逆に残す。"""
@@ -75,7 +74,7 @@ class Confirmation(BaseModel):
     """ベンダ生レスポンス (任意・監査用)。無ければ wire に出さない。"""
 
 
-class VotingLedgerRecord(BaseModel):
+class VotingLedgerRecord(WireModel):
     """投票台帳 (voting-ledger) の DynamoDB item 1 件の wire 表現.
 
     主キー ``race_id`` で 1 レース 1 item、GSI ``held_on-index`` (``HELD_ON_INDEX``) で当日
@@ -83,8 +82,6 @@ class VotingLedgerRecord(BaseModel):
     ``confirmations``、``failed`` / ``unknown`` で ``failure_reason``) が、その状態機械は
     producer のドメインに残す。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     race_id: str
     """レースID (12桁)。主キー。妥当性検証は各 BC のドメインに残す。"""
