@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -21,7 +22,7 @@ _JST = timezone(timedelta(hours=9))
 
 # 契約 schema v1 の黄金サンプル (実レース 202606070710 / staging / 2-5-6 / ¥700)。
 # instant は wire 正準の UTC。下流 voting の golden 消費テストと **リテラル一致** させること。
-GOLDEN_V1 = {
+GOLDEN_V1: dict[str, Any] = {
     "schema_version": 1,
     "race_id": "202606070710",
     "portfolio": "staging",
