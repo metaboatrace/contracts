@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -25,7 +26,7 @@ _JST = timezone(timedelta(hours=9))
 
 # 黄金サンプル: 投票確定 (PLACED, 受付確証1件)。instant は wire 正準の UTC。voting の
 # produce テスト・dashboard の consume テストと **リテラル一致** させること。
-GOLDEN_PLACED = {
+GOLDEN_PLACED: dict[str, Any] = {
     "race_id": "202604270805",
     "held_on": "2026-04-27",
     "status": "placed",

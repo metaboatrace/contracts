@@ -16,14 +16,14 @@ ml (producer) が S3 に払い出し、voting (consumer) が消費する Publish
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # wire の schema_version が取る値。このパッケージの major version に対応する。
-SCHEMA_VERSION = 1
+SCHEMA_VERSION: Final = 1
 
 
 class Bet(BaseModel):
