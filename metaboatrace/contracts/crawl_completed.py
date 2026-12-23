@@ -34,7 +34,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from metaboatrace.contracts._base import WireModel
 
 # EventBridge ``PutEvents`` の Source。crawlers が put し、ml consumer / infra の
 # EventBridge Rule (event pattern の ``source``) がこの値で一致させる。
@@ -45,15 +45,13 @@ SOURCE: Literal["metaboatrace.crawlers"] = "metaboatrace.crawlers"
 DETAIL_TYPE: Literal["CrawlCompleted"] = "CrawlCompleted"
 
 
-class CrawlCompletedDetail(BaseModel):
+class CrawlCompletedDetail(WireModel):
     """``CrawlCompleted`` イベントの ``detail`` payload の wire 表現.
 
     EventBridge が Lambda へ届けるイベント外殻 (``id`` / ``time`` / ``account`` 等を含む)
     ではなく、producer が ``Detail`` に詰め consumer が ``event["detail"]`` で受け取る
     payload 本体を固定する。外殻のルーティング属性は ``SOURCE`` / ``DETAIL_TYPE`` を参照。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     aspect: str
     """クロールした aspect (例 ``"trifecta-odds"``)。式別ならぬ aspect の enum 網羅は producer のドメインに残す。"""

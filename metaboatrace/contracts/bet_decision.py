@@ -18,18 +18,17 @@ from __future__ import annotations
 
 from typing import Final, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # wire の schema_version が取る値。このパッケージの major version に対応する。
 SCHEMA_VERSION: Final = 1
 
 
-class Bet(BaseModel):
+class Bet(WireModel):
     """1 つの買い目 (3連単 1 点) の wire 表現."""
-
-    model_config = ConfigDict(extra="forbid")
 
     bet_type: str
     """式別。v1 は ``"trifecta"`` 固定。enum 化 (券種の網羅) は consumer のドメインに残す。"""
@@ -45,10 +44,8 @@ class Bet(BaseModel):
     """購入を決定した時点の3連単オッズ。確定/払戻オッズとは別物 (締切前の暫定値)。"""
 
 
-class BetDecision(BaseModel):
+class BetDecision(WireModel):
     """1 レース分の投票指示 (schema v1) の wire 表現."""
-
-    model_config = ConfigDict(extra="forbid")
 
     schema_version: Literal[1]
     """契約バージョンの自己記述。``Literal`` 不一致は validation で reject される (tripwire)。"""

@@ -40,8 +40,9 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts.crawl_completed import SOURCE
 
 __all__ = ["DETAIL_TYPE", "SOURCE", "DecisionOddsCollectedDetail"]
@@ -51,10 +52,8 @@ __all__ = ["DETAIL_TYPE", "SOURCE", "DecisionOddsCollectedDetail"]
 DETAIL_TYPE: Literal["DecisionOddsCollected"] = "DecisionOddsCollected"
 
 
-class DecisionOddsCollectedDetail(BaseModel):
+class DecisionOddsCollectedDetail(WireModel):
     """``DecisionOddsCollected`` イベントの ``detail`` payload の wire 表現."""
-
-    model_config = ConfigDict(extra="forbid")
 
     stadium_tel_code: int
     """電話投票コード (場識別)。値域 1-24 の検証は consumer のドメインに残す。"""

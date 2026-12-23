@@ -26,8 +26,9 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 # 予想台帳を当日分まとめて引くための GSI 名 (partition key = held_on)。consumer は
@@ -53,7 +54,7 @@ class PredictOutcome(StrEnum):
     """異常終了 (例外)。``error_class`` に例外型名が載る。"""
 
 
-class PredictLedgerRecord(BaseModel):
+class PredictLedgerRecord(WireModel):
     """予想台帳 (predict-ledger) の DynamoDB item 1 件の wire 表現.
 
     主キー ``race_id`` で 1 レース 1 item を upsert (再実行で最新の結末に上書き)、GSI
@@ -61,8 +62,6 @@ class PredictLedgerRecord(BaseModel):
     outcome と相関する (``error`` 以外では ``error_class`` を持たず、決定前に失敗した
     ``error`` では ``decided_at`` を持たない) が、その状態機械はドメインに残す。
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     race_id: str
     """レースID (12桁)。主キー。妥当性検証は各 BC のドメインに残す。"""

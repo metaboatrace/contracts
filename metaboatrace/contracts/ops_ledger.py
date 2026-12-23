@@ -29,8 +29,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
-
+from metaboatrace.contracts._base import WireModel
 from metaboatrace.contracts._time import AwareUtcDatetime
 
 
@@ -68,7 +67,7 @@ class JobOutcome(StrEnum):
     """kill switch / already-funded 等で何もしなかった (no-op)。"""
 
 
-class OpsLedgerRecord(BaseModel):
+class OpsLedgerRecord(WireModel):
     """運用台帳 (ops-ledger) の DynamoDB item 1 件の wire 表現.
 
     hash = ``date`` (S, JST 暦日 ``YYYY-MM-DD``) / range = ``entry_id`` (S)。
@@ -80,8 +79,6 @@ class OpsLedgerRecord(BaseModel):
       例 ``"knob#/metaboatrace/production/voting/DRY_RUN#083012"``
       (同日に複数回変更されうるので時刻 (JST) まで含めて別 item として残す)
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     date: str
     """JST 暦日 ``YYYY-MM-DD``。partition key。暦日妥当性はドメインに残す。"""
