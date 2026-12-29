@@ -43,6 +43,13 @@ class Bet(WireModel):
     odds_at_decision: float
     """購入を決定した時点の3連単オッズ。確定/払戻オッズとは別物 (締切前の暫定値)。"""
 
+    strategy: str | None = None
+    """この買い目を出したストラテジーの識別子 (例 ``"makuri_high_odds"``)。provenance。
+    1 レースに複数ストラテジーの買い目が混ざりうるので、レースではなく買い目ごとに持つ。
+    ``None`` は、この項目が無かった頃に保存された payload を読んだとき。
+
+    旧版の consumer は未知キーとして payload ごと reject するので、consumer を先にデプロイする。"""
+
 
 class BetDecision(WireModel):
     """1 レース分の投票指示 (schema v1) の wire 表現."""
