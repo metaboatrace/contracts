@@ -34,6 +34,7 @@ GOLDEN_V1: dict[str, Any] = {
             "finishing_order": [2, 5, 6],
             "amount_yen": 700,
             "odds_at_decision": 155.6,
+            "strategy": "makuri_high_odds",
         }
     ],
 }
@@ -57,6 +58,13 @@ def test_parses_golden_v1() -> None:
     assert bet.finishing_order == (2, 5, 6)  # 配列 → tuple、index 0 = 1着
     assert bet.amount_yen == 700
     assert bet.odds_at_decision == 155.6
+    assert bet.strategy == "makuri_high_odds"
+
+
+def test_parses_payload_saved_before_strategy_was_added() -> None:
+    bet = {k: v for k, v in GOLDEN_V1["bets"][0].items() if k != "strategy"}
+    decision = BetDecision.model_validate({**GOLDEN_V1, "bets": [bet]})
+    assert decision.bets[0].strategy is None
 
 
 def test_round_trips_to_same_wire() -> None:
